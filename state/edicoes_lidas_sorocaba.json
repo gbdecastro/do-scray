@@ -384,6 +384,26 @@
       "status": "no_match",
       "url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/11/4082-23-DE-NOVEMBRO-DE-2026.pdf"
     },
+    "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/11/4083-24-DE-NOVEMBRO-DE-2026-Lei-no13.562-de-31-de-julho-de-2026.pdf": {
+      "checked_at": "2026-11-25T04:49:35",
+      "date": "24 DE NOVEMBRO DE 2026",
+      "matched_terms": [],
+      "number": "4083",
+      "saved_pdf": null,
+      "source_name": "Sorocaba",
+      "status": "no_match",
+      "url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/11/4083-24-DE-NOVEMBRO-DE-2026-Lei-no13.562-de-31-de-julho-de-2026.pdf"
+    },
+    "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/11/4083-24-DE-NOVEMBRO-DE-2026.pdf": {
+      "checked_at": "2026-11-25T04:49:40",
+      "date": "24 DE NOVEMBRO DE 2026",
+      "matched_terms": [],
+      "number": "4083",
+      "saved_pdf": null,
+      "source_name": "Sorocaba",
+      "status": "no_match",
+      "url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/11/4083-24-DE-NOVEMBRO-DE-2026.pdf"
+    },
     "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/11/COMUNICADO-SEDU-GS-No-73-2026-CLASS-FINAL-PEB-I-E-II-REMOCAO-2026-2027.pdf": {
       "checked_at": "2026-11-12T02:45:34",
       "date": "11 DE NOVEMBRO DE 2026",
@@ -487,5 +507,5 @@
       "url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/11/dec31456-2026-1.pdf"
     }
   },
-  "updated_at": "2026-11-24T05:47:21"
+  "updated_at": "2026-11-25T04:49:40"
 }
