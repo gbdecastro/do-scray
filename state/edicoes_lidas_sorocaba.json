@@ -424,6 +424,46 @@
       "status": "no_match",
       "url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/11/4084-25-DE-NOVEMBRO-DE-2026.pdf"
     },
+    "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/11/4085-26-DE-NOVEMBRO-DE-2026-COMUNICADO-SEDU-GS-No-91-2026-RETIFICACAO-CLASS-FINAL-PEB-I-REMOCAO-2026-2027.pdf": {
+      "checked_at": "2026-11-27T03:59:16",
+      "date": "26 DE NOVEMBRO DE 2026",
+      "matched_terms": [],
+      "number": "4085",
+      "saved_pdf": null,
+      "source_name": "Sorocaba",
+      "status": "no_match",
+      "url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/11/4085-26-DE-NOVEMBRO-DE-2026-COMUNICADO-SEDU-GS-No-91-2026-RETIFICACAO-CLASS-FINAL-PEB-I-REMOCAO-2026-2027.pdf"
+    },
+    "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/11/4085-26-DE-NOVEMBRO-DE-2026-COMUNICADO-SEDU-GS-no-92-2026-RETIFICACAO-RELACAO-DE-VAGAS-POTENCIAIS-PEB-I-REMOCAO-2026.pdf": {
+      "checked_at": "2026-11-27T03:59:16",
+      "date": "26 DE NOVEMBRO DE 2026",
+      "matched_terms": [],
+      "number": "4085",
+      "saved_pdf": null,
+      "source_name": "Sorocaba",
+      "status": "no_match",
+      "url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/11/4085-26-DE-NOVEMBRO-DE-2026-COMUNICADO-SEDU-GS-no-92-2026-RETIFICACAO-RELACAO-DE-VAGAS-POTENCIAIS-PEB-I-REMOCAO-2026.pdf"
+    },
+    "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/11/4085-26-DE-NOVEMBRO-DE-2026-COMUNICADO-SEDU_GS-No-90-Carga-Suplementar.pdf": {
+      "checked_at": "2026-11-27T03:59:15",
+      "date": "26 DE NOVEMBRO DE 2026",
+      "matched_terms": [],
+      "number": "4085",
+      "saved_pdf": null,
+      "source_name": "Sorocaba",
+      "status": "no_match",
+      "url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/11/4085-26-DE-NOVEMBRO-DE-2026-COMUNICADO-SEDU_GS-No-90-Carga-Suplementar.pdf"
+    },
+    "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/11/4085-26-DE-NOVEMBRO-DE-2026.pdf": {
+      "checked_at": "2026-11-27T03:59:16",
+      "date": "26 DE NOVEMBRO DE 2026",
+      "matched_terms": [],
+      "number": "4085",
+      "saved_pdf": null,
+      "source_name": "Sorocaba",
+      "status": "no_match",
+      "url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/11/4085-26-DE-NOVEMBRO-DE-2026.pdf"
+    },
     "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/11/COMUNICADO-SEDU-GS-No-73-2026-CLASS-FINAL-PEB-I-E-II-REMOCAO-2026-2027.pdf": {
       "checked_at": "2026-11-12T02:45:34",
       "date": "11 DE NOVEMBRO DE 2026",
@@ -527,5 +567,5 @@
       "url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/11/dec31456-2026-1.pdf"
     }
   },
-  "updated_at": "2026-11-26T04:00:59"
+  "updated_at": "2026-11-27T03:59:16"
 }
