@@ -54,8 +54,12 @@ O projeto tem um `docker-compose.yml` com dois serviços:
 ### Subir tudo
 
 ```bash
-docker compose up --build
+./compose.sh up --build
 ```
+
+O wrapper cria previamente `logs/`, `state/`, `DO/` e `reports/` com o usuário
+local e repassa os argumentos ao Docker Compose. Isso evita que o daemon crie
+os bind mounts como `root` ou `nobody` quando eles ainda não existem.
 
 ### Acessar o dashboard
 
@@ -67,6 +71,8 @@ O serviço `crawler` usa:
 
 - `TELEGRAM_TOKEN`
 - `TELEGRAM_CHAT_ID`
+- `LOCAL_UID` e `LOCAL_GID` (normalmente `1000`) para que os arquivos dos volumes
+  pertençam ao usuário local, e não ao `root` do container.
 
 Você pode exportar essas variáveis antes de subir o Compose ou usar um arquivo `.env`.
 

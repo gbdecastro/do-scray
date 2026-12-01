@@ -3,33 +3,78 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      target: crawler
     container_name: diario-oficial-crawler
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
     env_file:
       - .env
     environment:
       TELEGRAM_TOKEN: ${TELEGRAM_TOKEN:-}
       TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+      DO_SCRAY_DURABLE_NOTIFICATIONS: ${DO_SCRAY_DURABLE_NOTIFICATIONS:-1}
+      HOME: /tmp
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
     volumes:
-      - ./logs:/app/logs
-      - ./state:/app/state
-      - ./DO:/app/DO
+      - type: bind
+        source: ./logs
+        target: /app/logs
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./state
+        target: /app/state
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./DO
+        target: /app/DO
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./reports
+        target: /app/reports
+        bind:
+          create_host_path: false
     command: ["/app/run_crawlers.sh"]
 
   dashboard:
     build:
       context: .
       dockerfile: Dockerfile
+      target: dashboard
     container_name: diario-oficial-dashboard
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
     env_file:
       - .env
     ports:
       - "8501:8501"
+    environment:
+      HOME: /tmp
     volumes:
-      - ./logs:/app/logs
-      - ./state:/app/state
-      - ./DO:/app/DO
+      - type: bind
+        source: ./logs
+        target: /app/logs
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./state
+        target: /app/state
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./DO
+        target: /app/DO
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./reports
+        target: /app/reports
+        bind:
+          create_host_path: false
     command:
       [
+        "python",
+        "-m",
         "streamlit",
         "run",
         "diario_oficial/dashboard.py",

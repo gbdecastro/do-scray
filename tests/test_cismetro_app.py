@@ -5,7 +5,6 @@ import unittest
 from unittest.mock import patch
 
 from diario_oficial.apps import cismetro
-from diario_oficial.helpers import DEFAULT_TARGET_TERMS
 
 
 class CismetroAppTests(unittest.TestCase):
@@ -30,7 +29,10 @@ class CismetroAppTests(unittest.TestCase):
     def test_main_uses_default_terms(self, run):
         with patch.object(sys, "argv", ["cismetro"]):
             self.assertEqual(cismetro.main(), 0)
-        self.assertEqual(run.call_args.kwargs["crawler_kwargs"]["target_terms"], DEFAULT_TARGET_TERMS)
+        self.assertEqual(
+            run.call_args.kwargs["crawler_kwargs"]["target_terms"],
+            cismetro.CISMETRO_TARGET_TERMS,
+        )
         self.assertIs(run.call_args.args[0], cismetro.CismetroCrawler)
 
     @patch("diario_oficial.apps.cismetro.run_crawler", return_value=0)

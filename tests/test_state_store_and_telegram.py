@@ -51,6 +51,25 @@ class JsonStateStoreTest(unittest.TestCase):
 
 
 class TelegramNotifierTest(unittest.TestCase):
+    def test_cismetro_boituva_uses_attention_message(self) -> None:
+        result = EditionResult(
+            number="Edital de convocação",
+            date="",
+            url="https://example.com/convocacao.pdf",
+            source_name="CISMETRO Convocacoes",
+            status="match",
+            matched_terms=["BOITUVA"],
+            saved_pdf=Path("convocacao.pdf"),
+            checked_at="2026-12-01T10:00:00",
+        )
+
+        message = TelegramNotifier._build_message(result)
+
+        self.assertIn("BOITUVA APARECEU NO CISMETRO", message)
+        self.assertIn("Fica atenta", message)
+        self.assertIn("não confirma uma convocação", message)
+        self.assertNotIn("OPA, ACHAMOS", message)
+
     def test_build_message_with_and_without_pdf(self) -> None:
         result_with_pdf = EditionResult(
             number="12",
@@ -63,9 +82,9 @@ class TelegramNotifierTest(unittest.TestCase):
             checked_at="2024-02-03T10:00:00",
         )
         message = TelegramNotifier._build_message(result_with_pdf)
-        self.assertIn("COM MATCH", message)
-        self.assertIn("Termos encontrados: alpha, beta", message)
-        self.assertIn("PDF salvo: saved.pdf", message)
+        self.assertIn("OPA, ACHAMOS!", message)
+        self.assertIn("Termos:</b> alpha, beta", message)
+        self.assertIn("PDF salvo:</b> saved.pdf", message)
 
         result_without_pdf = EditionResult(
             number="13",
@@ -78,9 +97,7 @@ class TelegramNotifierTest(unittest.TestCase):
             checked_at="2024-02-03T10:00:00",
         )
         message = TelegramNotifier._build_message(result_without_pdf)
-        self.assertIn("SEM MATCH", message)
-        self.assertIn("Data: data desconhecida", message)
-        self.assertIn("Termos encontrados: nenhum", message)
+        self.assertIn("Data:</b> data desconhecida", message)
 
     def test_send_message_without_configuration(self) -> None:
         with patch.dict(os.environ, {}, clear=True):
@@ -170,4 +187,24 @@ class TelegramNotifierTest(unittest.TestCase):
         another._queue.join()
         another.close()
 
-        self.assertEqual(len(second_calls), 1)
+        self.assertEqual(len(second_calls), 0)
+
+    def test_all_clear_message(self) -> None:
+        message = TelegramNotifier.build_all_clear_message(crawlers=4, processed=22, skipped=3)
+        self.assertIn("RONDA CONCLUÍDA", message)
+        self.assertIn("4 crawlers", message)
+        self.assertIn("22 documentos", message)
+        self.assertIn("Nenhum termo encontrado", message)
+
+    def test_partial_summary_message(self) -> None:
+        message = TelegramNotifier.build_partial_summary_message(
+            crawlers=4,
+            succeeded=3,
+            processed=29,
+            skipped=0,
+            failed=["cismetro"],
+        )
+        self.assertIn("COM RESSALVAS", message)
+        self.assertIn("3/4", message)
+        self.assertIn("cismetro", message)
+        self.assertIn("documentos verificados", message)

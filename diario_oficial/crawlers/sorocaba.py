@@ -69,7 +69,7 @@ class SorocabaCrawler:
         state = self.state_store.load()
         editions = self.crawl_all_edition_links(self.base_url)
 
-        summary = {"processed": 0, "skipped": 0, "match": 0, "no_match": 0}
+        summary = {"processed": 0, "skipped": 0, "match": 0, "no_match": 0, "errors": 0}
         logging.info("Total de edições encontradas: %d", len(editions))
 
         logging.info("Processando edições com termos de busca: %s", self.target_terms)
@@ -115,9 +115,11 @@ class SorocabaCrawler:
                 result = self.process_edition(edition)
             except requests.RequestException as exc:
                 logging.exception("Falha ao baixar a edição %s: %s", edition.number, exc)
+                summary["errors"] += 1
                 continue
             except (OSError, RuntimeError, subprocess.CalledProcessError) as exc:
                 logging.exception("Erro ao processar a edição %s: %s", edition.number, exc)
+                summary["errors"] += 1
                 continue
 
             summary["processed"] += 1
@@ -132,7 +134,8 @@ class SorocabaCrawler:
                 "matched_terms": result.matched_terms,
                 "saved_pdf": str(result.saved_pdf) if result.saved_pdf else None,
             }
-            self.notifier.notify(result)
+            if result.status == "match":
+                self.notifier.notify(result)
 
         self.state_store.save(state)
         return summary

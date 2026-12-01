@@ -61,9 +61,13 @@ class RunnerTest(unittest.TestCase):
             store_instances.append(store)
             return store
 
-        with tempfile.TemporaryDirectory() as tmpdir, patch.object(runner, "setup_logging"), patch.object(
+        with tempfile.TemporaryDirectory() as tmpdir, patch.dict(
+            "os.environ", {"DO_SCRAY_DURABLE_NOTIFICATIONS": "0"}
+        ), patch.object(runner, "setup_logging"), patch.object(
             runner.requests, "Session", return_value=FakeSession()
-        ), patch.object(runner, "TelegramNotifier", side_effect=notifier_factory), patch.object(
+        ), patch.object(runner, "configure_retries", side_effect=lambda session: session), patch.object(
+            runner, "TelegramNotifier", side_effect=notifier_factory
+        ), patch.object(
             runner, "JsonStateStore", side_effect=store_factory
         ):
             output_dir = Path(tmpdir) / "out"

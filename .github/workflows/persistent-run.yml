@@ -71,6 +71,10 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
 
+      - name: Install Chromium for CISMETRO
+        if: ${{ github.event_name == 'schedule' || inputs.crawler == 'all' || inputs.crawler == 'cismetro' }}
+        run: python -m playwright install --with-deps chromium
+
       - name: Run crawlers and capture status
         id: crawl
         shell: bash

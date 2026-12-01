@@ -14,7 +14,7 @@ log() {
     echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*"
 }
 
-trap 'log "Execução dos crawlers interrompida com erro."' ERR
+trap 'log "Execução dos crawlers concluída com falhas; consulte o manifesto e os logs."' ERR
 
 log "Iniciando execução dos crawlers"
 python3 -m diario_oficial.apps.run_crawlers

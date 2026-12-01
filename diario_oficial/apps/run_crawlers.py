@@ -10,6 +10,7 @@ from pathlib import Path
 
 from ..jobs import CRAWLER_JOBS
 from ..models.run_manifest import CrawlerRunResult, RunManifest, timestamp, write_manifest
+from ..services import TelegramNotifier
 
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
@@ -111,6 +112,31 @@ def main() -> int:
     except OSError:
         logging.exception("Não foi possível gravar o manifesto")
         overall_status = 1
+    if results and all(item.metrics is not None for item in results):
+        total_matches = sum((item.metrics or {}).get("match", 0) for item in results)
+        if total_matches == 0:
+            failed = [item.name for item in results if item.status != "success"]
+            notifier = TelegramNotifier()
+            try:
+                if failed:
+                    message = TelegramNotifier.build_partial_summary_message(
+                        crawlers=len(results),
+                        succeeded=len(results) - len(failed),
+                        processed=sum((item.metrics or {}).get("processed", 0) for item in results),
+                        skipped=sum((item.metrics or {}).get("skipped", 0) for item in results),
+                        failed=failed,
+                    )
+                    logging.info("Enviando resumo Telegram da execução com ressalvas.")
+                else:
+                    message = TelegramNotifier.build_all_clear_message(
+                        crawlers=len(results),
+                        processed=sum((item.metrics or {}).get("processed", 0) for item in results),
+                        skipped=sum((item.metrics or {}).get("skipped", 0) for item in results),
+                    )
+                    logging.info("Enviando resumo Telegram da execução sem matches.")
+                notifier.notify_text(message)
+            finally:
+                notifier.close()
     logging.info("Execução do conjunto de crawlers finalizada.")
     return overall_status
 

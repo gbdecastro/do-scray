@@ -193,8 +193,8 @@ class BoituvaCrawlerTest(unittest.TestCase):
             ):
                 summary = crawler.run(force=False)
 
-            self.assertEqual(summary, {"processed": 1, "skipped": 1, "match": 0, "no_match": 1})
-            self.assertEqual(len(notifier.notifications), 1)
+            self.assertEqual(summary, {"processed": 1, "skipped": 1, "match": 0, "no_match": 1, "errors": 2})
+            self.assertEqual(len(notifier.notifications), 0)
             self.assertEqual(len(state_store.saved_payloads), 1)
             self.assertIn("4", state_store.saved_payloads[0])
 
@@ -381,8 +381,8 @@ class IndaiatubaCrawlerTest(unittest.TestCase):
             ):
                 summary = crawler.run(force=False)
 
-            self.assertEqual(summary, {"processed": 1, "skipped": 1, "match": 0, "no_match": 1})
-            self.assertEqual(len(notifier.notifications), 1)
+            self.assertEqual(summary, {"processed": 1, "skipped": 1, "match": 0, "no_match": 1, "errors": 2})
+            self.assertEqual(len(notifier.notifications), 0)
             self.assertEqual(len(state_store.saved_payloads), 1)
             self.assertIn("4", state_store.saved_payloads[0])
 
@@ -449,7 +449,7 @@ class IndaiatubaCrawlerTest(unittest.TestCase):
             ):
                 summary = crawler.run(force=False)
 
-            self.assertEqual(summary, {"processed": 1, "skipped": 1, "match": 1, "no_match": 0})
+            self.assertEqual(summary, {"processed": 1, "skipped": 1, "match": 1, "no_match": 0, "errors": 2})
             self.assertEqual(len(notifier.notifications), 1)
             self.assertEqual(len(state_store.saved_payloads), 1)
             self.assertIn("https://example.com/4.pdf", state_store.saved_payloads[0])
@@ -472,6 +472,6 @@ class IndaiatubaCrawlerTest(unittest.TestCase):
         ):
             summary = crawler.run(force=False)
 
-        self.assertEqual(summary, {"processed": 1, "skipped": 0, "match": 0, "no_match": 1})
+        self.assertEqual(summary, {"processed": 1, "skipped": 0, "match": 0, "no_match": 1, "errors": 0})
         self.assertEqual(len(notifier.notifications), 0)
         self.assertEqual(state_store.saved_payloads[0]["https://example.com/1.pdf"]["status"], "no_match")

@@ -4,14 +4,17 @@ import argparse
 from pathlib import Path
 
 from ..crawlers.cismetro import CismetroCrawler
-from ..helpers import DEFAULT_TARGET_TERMS
 from ..runner import run_crawler
 
 BASE_URL = "https://www.cismetro.com.br/convocacao-de-candidatos-para-admissao/"
 OUTPUT_DIR = Path("DO/CISMETRO")
 STATE_FILE = Path("state/cismetro_convocacoes.json")
 LOG_FILE = Path("logs/cismetro_convocacoes.log")
-USER_AGENT = "Mozilla/5.0 (compatible; do-scray/1.0)"
+USER_AGENT = (
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
+CISMETRO_TARGET_TERMS = ("BOITUVA",)
 
 
 def parse_args() -> argparse.Namespace:
@@ -32,7 +35,7 @@ def main() -> int:
         log_file=LOG_FILE,
         user_agent=USER_AGENT,
         force=args.force,
-        crawler_kwargs={"target_terms": tuple(args.term) if args.term else DEFAULT_TARGET_TERMS},
+        crawler_kwargs={"target_terms": tuple(args.term) if args.term else CISMETRO_TARGET_TERMS},
     )
 
 

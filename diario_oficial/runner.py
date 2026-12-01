@@ -11,6 +11,7 @@ import requests
 
 from .services import JsonStateStore, TelegramNotifier
 from .services.durable_notifier import DurableNotifier
+from .services.http_session import configure_retries
 
 
 def setup_logging(log_file: Path) -> None:
@@ -43,9 +44,13 @@ def run_crawler(
     logging.info("Arquivo de log: %s", log_file.resolve())
     logging.info("Arquivo de estado: %s", state_file.resolve())
 
-    session = requests.Session()
+    session = configure_retries(requests.Session())
     session.headers.update({"User-Agent": user_agent})
-    notifier = DurableNotifier(state_file) if os.environ.get('DO_SCRAY_DURABLE_NOTIFICATIONS') == '1' else TelegramNotifier()
+    notifier = (
+        DurableNotifier(state_file)
+        if os.environ.get("DO_SCRAY_DURABLE_NOTIFICATIONS", "1") != "0"
+        else TelegramNotifier()
+    )
 
     crawler = crawler_cls(
         session=session,
@@ -56,11 +61,12 @@ def run_crawler(
         **(crawler_kwargs or {}),
     )
 
+    summary = {"processed": 0, "skipped": 0, "match": 0, "no_match": 0, "errors": 0}
     try:
         summary = crawler.run(force=force)
-    except requests.RequestException as exc:
+    except (requests.RequestException, OSError, RuntimeError, ValueError) as exc:
         logging.exception("Falha geral na execução do crawler: %s", exc)
-        return 1
+        summary["errors"] = max(1, int(summary.get("errors", 0)))
     finally:
         notifier.close()
 
@@ -78,10 +84,11 @@ def run_crawler(
             return 1
 
     logging.info(
-        "Execução finalizada. Processadas: %d | Ignoradas: %d | Matches: %d | Sem match: %d",
+        "Execução finalizada. Processadas: %d | Ignoradas: %d | Matches: %d | Sem match: %d | Erros: %d",
         summary["processed"],
         summary["skipped"],
         summary["match"],
         summary["no_match"],
+        summary.get("errors", 0),
     )
-    return 0
+    return 1 if summary.get("errors", 0) else 0

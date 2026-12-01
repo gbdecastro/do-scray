@@ -84,6 +84,29 @@ class ManifestTests(unittest.TestCase):
                 self.assertEqual(run_crawlers.main(), 0)
             self.assertEqual(json.loads(destination.read_text())["status"], "success")
 
+    def test_success_without_matches_sends_one_summary(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            destination = root / "run.json"
+            metrics_file = root / "reports" / "results" / "cismetro.json"
+            metrics_file.parent.mkdir(parents=True)
+            metrics_file.write_text(json.dumps({
+                "processed": 7, "skipped": 2, "match": 0, "no_match": 7, "errors": 0
+            }))
+            notifier = unittest.mock.Mock()
+            with patch.object(run_crawlers, "ROOT_DIR", root), patch.object(
+                run_crawlers, "setup_logging"
+            ), patch.object(
+                run_crawlers, "CRAWLER_JOBS", [run_crawlers.CRAWLER_JOBS[0]]
+            ), patch.object(
+                run_crawlers, "run_job", return_value=0
+            ), patch.object(
+                run_crawlers, "TelegramNotifier", return_value=notifier
+            ), patch.dict("os.environ", {"DO_SCRAY_MANIFEST": str(destination)}):
+                self.assertEqual(run_crawlers.main(), 0)
+            notifier.notify_text.assert_called_once()
+            notifier.close.assert_called_once()
+
 
 if __name__ == "__main__":
     unittest.main()
