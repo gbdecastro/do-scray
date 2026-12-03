@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import logging
 import tempfile
 import unittest
@@ -102,3 +103,72 @@ class RunnerTest(unittest.TestCase):
             self.assertEqual(failure, 1)
             self.assertEqual(len(notifier_instances), 2)
             self.assertEqual(notifier_instances[1].closed, 1)
+
+    def test_run_crawler_writes_result_metrics(self) -> None:
+        class FakeSession:
+            def __init__(self) -> None:
+                self.headers: dict[str, str] = {}
+
+        class MetricsCrawler:
+            def __init__(self, **kwargs) -> None:
+                pass
+
+            def run(self, force: bool = False) -> dict[str, int]:
+                return {
+                    "processed": 3,
+                    "skipped": 2,
+                    "match": 1,
+                    "no_match": 2,
+                    "errors": 0,
+                }
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            result_file = root / "nested" / "result.json"
+            notifier = MemoryNotifier()
+            with patch.dict(
+                "os.environ",
+                {
+                    "DO_SCRAY_DURABLE_NOTIFICATIONS": "0",
+                    "DO_SCRAY_RESULT": str(result_file),
+                },
+                clear=True,
+            ), patch.object(runner, "setup_logging"), patch.object(
+                runner.requests, "Session", return_value=FakeSession()
+            ), patch.object(
+                runner, "configure_retries", side_effect=lambda session: session
+            ), patch.object(
+                runner, "TelegramNotifier", return_value=notifier
+            ):
+                status = runner.run_crawler(
+                    MetricsCrawler,
+                    base_url="https://example.com",
+                    output_dir=root / "out",
+                    state_file=root / "state.json",
+                    log_file=root / "crawler.log",
+                    user_agent="UA",
+                )
+
+                with patch.object(Path, "write_text", side_effect=OSError("disk full")):
+                    failed_status = runner.run_crawler(
+                        MetricsCrawler,
+                        base_url="https://example.com",
+                        output_dir=root / "out",
+                        state_file=root / "state.json",
+                        log_file=root / "crawler.log",
+                        user_agent="UA",
+                    )
+
+            self.assertEqual(status, 0)
+            self.assertEqual(failed_status, 1)
+            self.assertEqual(notifier.closed, 2)
+            self.assertEqual(
+                json.loads(result_file.read_text(encoding="utf-8")),
+                {
+                    "processed": 3,
+                    "skipped": 2,
+                    "match": 1,
+                    "no_match": 2,
+                    "errors": 0,
+                },
+            )
