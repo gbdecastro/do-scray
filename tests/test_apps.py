@@ -141,6 +141,10 @@ class ManualSelectionTests(unittest.TestCase):
     def test_select_jobs(self):
         self.assertEqual(run_crawlers.select_jobs("all"), run_crawlers.CRAWLER_JOBS)
         self.assertEqual([job.name for job in run_crawlers.select_jobs("boituva")], ["boituva"])
+        self.assertEqual(
+            [job.name for job in run_crawlers.select_jobs("cismetro,boituva")],
+            ["cismetro", "boituva"],
+        )
         with self.assertRaises(ValueError):
             run_crawlers.select_jobs("invalid")
 
