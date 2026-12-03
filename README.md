@@ -95,6 +95,21 @@ python3 -m diario_oficial.apps.boituva
 python3 -m diario_oficial.apps.sorocaba
 ```
 
+### Agendar CISMETRO e Boituva localmente
+
+Depois de configurar o `.env` e construir a imagem do serviço `crawler`, instale
+uma execução diária às 19h no cron do usuário atual:
+
+```bash
+docker compose build crawler
+./scripts/install_local_cron.sh
+```
+
+O instalador pode ser executado novamente sem duplicar a entrada. O cron chama
+`scripts/run_restricted_crawlers.sh`, executa somente CISMETRO e Boituva em uma
+única rodada e grava a saída em `logs/local_restricted_cron.log`. O horário usa
+o fuso configurado na máquina.
+
 ### Sobrescrever termos
 
 ```bash

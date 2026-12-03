@@ -54,9 +54,12 @@ def run_job(job_name: str, script: Path, args: list[str]) -> int:
 def select_jobs(selection: str):
     if selection == "all":
         return CRAWLER_JOBS
-    jobs = [job for job in CRAWLER_JOBS if job.name == selection]
-    if not jobs:
-        raise ValueError(f"Unknown crawler: {selection}")
+    requested = [name.strip() for name in selection.split(",") if name.strip()]
+    jobs = [job for job in CRAWLER_JOBS if job.name in requested]
+    unknown = [name for name in requested if name not in {job.name for job in jobs}]
+    if not requested or unknown:
+        invalid = ", ".join(unknown) if unknown else selection
+        raise ValueError(f"Unknown crawler: {invalid}")
     return jobs
 
 
