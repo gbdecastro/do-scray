@@ -645,7 +645,17 @@
       "source_name": "Sorocaba",
       "status": "no_match",
       "url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/12/4091-04-DE-DEZEMBRO-DE-2026.pdf"
+    },
+    "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/12/4092-07-DE-DEZEMBRO-DE-2026.pdf": {
+      "checked_at": "2026-12-08T07:28:27",
+      "date": "07 DE DEZEMBRO DE 2026",
+      "matched_terms": [],
+      "number": "4092",
+      "saved_pdf": null,
+      "source_name": "Sorocaba",
+      "status": "no_match",
+      "url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/12/4092-07-DE-DEZEMBRO-DE-2026.pdf"
     }
   },
-  "updated_at": "2026-12-07T03:07:34"
+  "updated_at": "2026-12-08T07:28:27"
 }
