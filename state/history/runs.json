@@ -3548,5 +3548,73 @@
         }
       }
     ]
+  },
+  {
+    "schema_version": 1,
+    "started_at": "2026-12-11T11:27:25+00:00",
+    "finished_at": "2026-12-11T11:27:59+00:00",
+    "status": "partial_failure",
+    "crawlers": [
+      {
+        "name": "cismetro",
+        "status": "failed",
+        "exit_code": 1,
+        "started_at": "2026-12-11T11:27:25+00:00",
+        "finished_at": "2026-12-11T11:27:27+00:00",
+        "duration_seconds": 1.44,
+        "metrics": {
+          "processed": 0,
+          "skipped": 0,
+          "match": 0,
+          "no_match": 0,
+          "errors": 1
+        }
+      },
+      {
+        "name": "boituva",
+        "status": "failed",
+        "exit_code": 1,
+        "started_at": "2026-12-11T11:27:27+00:00",
+        "finished_at": "2026-12-11T11:27:27+00:00",
+        "duration_seconds": 0.341,
+        "metrics": {
+          "processed": 0,
+          "skipped": 0,
+          "match": 0,
+          "no_match": 0,
+          "errors": 1
+        }
+      },
+      {
+        "name": "indaiatuba",
+        "status": "success",
+        "exit_code": 0,
+        "started_at": "2026-12-11T11:27:27+00:00",
+        "finished_at": "2026-12-11T11:27:29+00:00",
+        "duration_seconds": 2.559,
+        "metrics": {
+          "processed": 2,
+          "skipped": 8,
+          "match": 0,
+          "no_match": 2,
+          "errors": 0
+        }
+      },
+      {
+        "name": "sorocaba",
+        "status": "failed",
+        "exit_code": 1,
+        "started_at": "2026-12-11T11:27:29+00:00",
+        "finished_at": "2026-12-11T11:27:59+00:00",
+        "duration_seconds": 29.401,
+        "metrics": {
+          "processed": 0,
+          "skipped": 0,
+          "match": 0,
+          "no_match": 0,
+          "errors": 1
+        }
+      }
+    ]
   }
 ]
