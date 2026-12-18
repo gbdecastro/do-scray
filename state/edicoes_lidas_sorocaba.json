@@ -735,7 +735,27 @@
       "source_name": "Sorocaba",
       "status": "no_match",
       "url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/12/4099-16-DE-DEZEMBRO-DE-2026.pdf"
+    },
+    "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/12/4100-17-DE-DEZEMBRO-DE-2026-Edital-de-Pregao-Eletronico-no-13_2026.pdf": {
+      "checked_at": "2026-12-18T01:18:29",
+      "date": "17 DE DEZEMBRO DE 2026",
+      "matched_terms": [],
+      "number": "4100",
+      "saved_pdf": null,
+      "source_name": "Sorocaba",
+      "status": "no_match",
+      "url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/12/4100-17-DE-DEZEMBRO-DE-2026-Edital-de-Pregao-Eletronico-no-13_2026.pdf"
+    },
+    "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/12/4100-17-DE-DEZEMBRO-DE-2026.pdf": {
+      "checked_at": "2026-12-18T01:18:31",
+      "date": "17 DE DEZEMBRO DE 2026",
+      "matched_terms": [],
+      "number": "4100",
+      "saved_pdf": null,
+      "source_name": "Sorocaba",
+      "status": "no_match",
+      "url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/12/4100-17-DE-DEZEMBRO-DE-2026.pdf"
     }
   },
-  "updated_at": "2026-12-17T02:07:01"
+  "updated_at": "2026-12-18T01:18:31"
 }

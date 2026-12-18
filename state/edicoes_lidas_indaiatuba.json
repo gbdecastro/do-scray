@@ -739,7 +739,17 @@
       "source_name": "Indaiatuba",
       "status": "no_match",
       "url": "https://www.indaiatuba.sp.gov.br/download/74628/"
+    },
+    "3804": {
+      "checked_at": "2026-12-18T01:18:23",
+      "date": "17/12/2026",
+      "matched_terms": [],
+      "number": "3804",
+      "saved_pdf": null,
+      "source_name": "Indaiatuba",
+      "status": "no_match",
+      "url": "https://www.indaiatuba.sp.gov.br/download/74653/"
     }
   },
-  "updated_at": "2026-12-17T02:06:58"
+  "updated_at": "2026-12-18T01:18:23"
 }
