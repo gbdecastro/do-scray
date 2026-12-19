@@ -749,7 +749,27 @@
       "source_name": "Indaiatuba",
       "status": "no_match",
       "url": "https://www.indaiatuba.sp.gov.br/download/74653/"
+    },
+    "3805": {
+      "checked_at": "2026-12-19T01:04:14",
+      "date": "18/12/2026",
+      "matched_terms": [],
+      "number": "3805",
+      "saved_pdf": null,
+      "source_name": "Indaiatuba",
+      "status": "no_match",
+      "url": "https://www.indaiatuba.sp.gov.br/download/74881/"
+    },
+    "3806": {
+      "checked_at": "2026-12-19T01:04:14",
+      "date": "18/12/2026",
+      "matched_terms": [],
+      "number": "3806",
+      "saved_pdf": null,
+      "source_name": "Indaiatuba",
+      "status": "no_match",
+      "url": "https://www.indaiatuba.sp.gov.br/download/74882/"
     }
   },
-  "updated_at": "2026-12-18T01:18:23"
+  "updated_at": "2026-12-19T01:04:14"
 }

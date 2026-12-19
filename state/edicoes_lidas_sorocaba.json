@@ -755,7 +755,37 @@
       "source_name": "Sorocaba",
       "status": "no_match",
       "url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/12/4100-17-DE-DEZEMBRO-DE-2026.pdf"
+    },
+    "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/12/4101-18-DE-DEZEMBRO-DE-2026-1.pdf": {
+      "checked_at": "2026-12-19T01:04:18",
+      "date": "18 DE DEZEMBRO DE 2026",
+      "matched_terms": [],
+      "number": "4101",
+      "saved_pdf": null,
+      "source_name": "Sorocaba",
+      "status": "no_match",
+      "url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/12/4101-18-DE-DEZEMBRO-DE-2026-1.pdf"
+    },
+    "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/12/4101-18-DE-DEZEMBRO-DE-2026-ERRATA-Lei-no13660-de-17-de-dezembro-de-2026-Reestruturacao-da-tabela-de-vencimentos-dos-cargos-publicos-que-compoem-a-carreira-da-Guarda-Civil-Municipal.pdf": {
+      "checked_at": "2026-12-19T01:04:17",
+      "date": "18 DE DEZEMBRO DE 2026",
+      "matched_terms": [],
+      "number": "4101",
+      "saved_pdf": null,
+      "source_name": "Sorocaba",
+      "status": "no_match",
+      "url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/12/4101-18-DE-DEZEMBRO-DE-2026-ERRATA-Lei-no13660-de-17-de-dezembro-de-2026-Reestruturacao-da-tabela-de-vencimentos-dos-cargos-publicos-que-compoem-a-carreira-da-Guarda-Civil-Municipal.pdf"
+    },
+    "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/12/4101-18-DE-DEZEMBRO-DE-2026-Edital-no-02_2026-Abertura-de-Inscricoes.pdf": {
+      "checked_at": "2026-12-19T01:04:17",
+      "date": "18 DE DEZEMBRO DE 2026",
+      "matched_terms": [],
+      "number": "4101",
+      "saved_pdf": null,
+      "source_name": "Sorocaba",
+      "status": "no_match",
+      "url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/12/4101-18-DE-DEZEMBRO-DE-2026-Edital-no-02_2026-Abertura-de-Inscricoes.pdf"
     }
   },
-  "updated_at": "2026-12-18T01:18:31"
+  "updated_at": "2026-12-19T01:04:18"
 }
