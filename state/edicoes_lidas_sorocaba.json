@@ -825,7 +825,27 @@
       "source_name": "Sorocaba",
       "status": "no_match",
       "url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/12/4103-22-DE-DEZEMBRO-DE-2026.pdf"
+    },
+    "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/12/4104-23-DE-DEZEMBRO-DE-2026-Contratos-de-Trabalho-Prorrogados-Professores-de-Educacao-Basica-CLT.pdf": {
+      "checked_at": "2026-12-24T02:18:55",
+      "date": "23 DE DEZEMBRO DE 2026",
+      "matched_terms": [],
+      "number": "4104",
+      "saved_pdf": null,
+      "source_name": "Sorocaba",
+      "status": "no_match",
+      "url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/12/4104-23-DE-DEZEMBRO-DE-2026-Contratos-de-Trabalho-Prorrogados-Professores-de-Educacao-Basica-CLT.pdf"
+    },
+    "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/12/4104-23-DE-DEZEMBRO-DE-2026.pdf": {
+      "checked_at": "2026-12-24T02:18:55",
+      "date": "23 DE DEZEMBRO DE 2026",
+      "matched_terms": [],
+      "number": "4104",
+      "saved_pdf": null,
+      "source_name": "Sorocaba",
+      "status": "no_match",
+      "url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/12/4104-23-DE-DEZEMBRO-DE-2026.pdf"
     }
   },
-  "updated_at": "2026-12-23T02:00:51"
+  "updated_at": "2026-12-24T02:18:55"
 }
