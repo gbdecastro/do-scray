@@ -875,7 +875,27 @@
       "source_name": "Sorocaba",
       "status": "no_match",
       "url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/12/4106-29-DE-DEZEMBRO-DE-2026.pdf"
+    },
+    "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/12/4107-30-DE-DEZEMBRO-DE-2026-reserva-1.pdf": {
+      "checked_at": "2026-12-31T02:19:34",
+      "date": "30 DE DEZEMBRO DE 2026",
+      "matched_terms": [],
+      "number": "4107",
+      "saved_pdf": null,
+      "source_name": "Sorocaba",
+      "status": "no_match",
+      "url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/12/4107-30-DE-DEZEMBRO-DE-2026-reserva-1.pdf"
+    },
+    "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/12/lei13664-2026-anexos.pdf": {
+      "checked_at": "2026-12-31T02:19:32",
+      "date": "30 DE DEZEMBRO DE 2026",
+      "matched_terms": [],
+      "number": "4107",
+      "saved_pdf": null,
+      "source_name": "Sorocaba",
+      "status": "no_match",
+      "url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/12/lei13664-2026-anexos.pdf"
     }
   },
-  "updated_at": "2026-12-30T02:31:36"
+  "updated_at": "2026-12-31T02:19:34"
 }
